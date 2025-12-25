@@ -9,11 +9,7 @@ function initModels(sequelize) {
             email: { type: DataTypes.STRING, allowNull: false, unique: true },
             phone: { type: DataTypes.STRING },
             password: { type: DataTypes.STRING, allowNull: false },
-            role: {
-                type: DataTypes.ENUM('customer', 'manager', 'admin', 'chef'),
-                allowNull: false,
-                defaultValue: 'customer',
-            },
+            role: { type: DataTypes.STRING, allowNull: false, defaultValue: 'customer' },
         },
         { tableName: 'users', underscored: true }
     );
@@ -39,21 +35,9 @@ function initModels(sequelize) {
             total: { type: DataTypes.DECIMAL(10, 2), allowNull: false },
             address: { type: DataTypes.STRING, allowNull: false },
             contact_number: { type: DataTypes.STRING, allowNull: false },
-            status: {
-                type: DataTypes.ENUM('pending', 'paid', 'preparing', 'delivered', 'canceled'),
-                allowNull: false,
-                defaultValue: 'pending',
-            },
-            payment_status: {
-                type: DataTypes.ENUM('pending', 'paid', 'failed'),
-                allowNull: false,
-                defaultValue: 'pending',
-            },
-            payment_method: {
-                type: DataTypes.ENUM('online', 'cash'),
-                allowNull: false,
-                defaultValue: 'online',
-            },
+            status: { type: DataTypes.STRING, allowNull: false, defaultValue: 'pending' },
+            payment_status: { type: DataTypes.STRING, allowNull: false, defaultValue: 'pending' },
+            payment_method: { type: DataTypes.STRING, allowNull: false, defaultValue: 'online' },
         },
         { tableName: 'orders', underscored: true }
     );
@@ -75,11 +59,7 @@ function initModels(sequelize) {
             name: { type: DataTypes.STRING, allowNull: false },
             capacity: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 2 },
             location: { type: DataTypes.STRING },
-            status: {
-                type: DataTypes.ENUM('active', 'inactive'),
-                allowNull: false,
-                defaultValue: 'active',
-            },
+            status: { type: DataTypes.STRING, allowNull: false, defaultValue: 'active' },
         },
         { tableName: 'restaurant_tables', underscored: true }
     );
@@ -90,11 +70,7 @@ function initModels(sequelize) {
             id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },
             table_size: { type: DataTypes.INTEGER, allowNull: false },
             booking_time: { type: DataTypes.DATE, allowNull: false },
-            status: {
-                type: DataTypes.ENUM('pending', 'confirmed', 'canceled'),
-                allowNull: false,
-                defaultValue: 'pending',
-            },
+            status: { type: DataTypes.STRING, allowNull: false, defaultValue: 'pending' },
             phone: { type: DataTypes.STRING, allowNull: false },
             comment: { type: DataTypes.STRING },
             preorder: { type: DataTypes.JSONB },
@@ -103,51 +79,13 @@ function initModels(sequelize) {
         { tableName: 'table_bookings', underscored: true }
     );
 
-    const Masterclass = sequelize.define(
-        'Masterclass',
-        {
-            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },
-            title: { type: DataTypes.STRING, allowNull: false },
-            description: { type: DataTypes.TEXT },
-            starts_at: { type: DataTypes.DATE, allowNull: false },
-            capacity: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 10 },
-            price: { type: DataTypes.DECIMAL(10, 2), allowNull: false, defaultValue: 0 },
-            duration_min: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 90 },
-            status: {
-                type: DataTypes.ENUM('scheduled', 'canceled'),
-                allowNull: false,
-                defaultValue: 'scheduled',
-            },
-        },
-        { tableName: 'masterclasses', underscored: true }
-    );
-
-    const MasterclassBooking = sequelize.define(
-        'MasterclassBooking',
-        {
-            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },
-            seats: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 1 },
-            status: {
-                type: DataTypes.ENUM('pending', 'confirmed', 'canceled'),
-                allowNull: false,
-                defaultValue: 'pending',
-            },
-            phone: { type: DataTypes.STRING, allowNull: false },
-        },
-        { tableName: 'masterclass_bookings', underscored: true }
-    );
-
     const PaymentLog = sequelize.define(
         'PaymentLog',
         {
             id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },
             provider_ref: { type: DataTypes.STRING },
             amount: { type: DataTypes.DECIMAL(10, 2), allowNull: false },
-            status: {
-                type: DataTypes.ENUM('pending', 'paid', 'failed'),
-                allowNull: false,
-                defaultValue: 'pending',
-            },
+            status: { type: DataTypes.STRING, allowNull: false, defaultValue: 'pending' },
             payload: { type: DataTypes.JSONB },
         },
         { tableName: 'payment_logs', underscored: true }
@@ -166,12 +104,6 @@ function initModels(sequelize) {
     RestaurantTable.hasMany(TableBooking, { foreignKey: 'table_id', as: 'bookings' });
     TableBooking.belongsTo(RestaurantTable, { foreignKey: 'table_id', as: 'table' });
 
-    User.hasMany(MasterclassBooking, { foreignKey: 'user_id' });
-    MasterclassBooking.belongsTo(User, { foreignKey: 'user_id' });
-
-    Masterclass.hasMany(MasterclassBooking, { foreignKey: 'masterclass_id', as: 'bookings' });
-    MasterclassBooking.belongsTo(Masterclass, { foreignKey: 'masterclass_id' });
-
     Order.hasOne(PaymentLog, { foreignKey: 'order_id', as: 'paymentLog' });
     PaymentLog.belongsTo(Order, { foreignKey: 'order_id' });
 
@@ -182,8 +114,6 @@ function initModels(sequelize) {
         OrderItem,
         RestaurantTable,
         TableBooking,
-        Masterclass,
-        MasterclassBooking,
         PaymentLog,
         Op,
     };

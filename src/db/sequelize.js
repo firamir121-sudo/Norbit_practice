@@ -31,10 +31,6 @@ async function ensureSchemaColumns(logger = console) {
         `ALTER TABLE IF EXISTS table_bookings ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP`,
         `ALTER TABLE IF EXISTS table_bookings ADD COLUMN IF NOT EXISTS preorder JSONB`,
         `ALTER TABLE IF EXISTS table_bookings ADD COLUMN IF NOT EXISTS total_preorder DECIMAL(10,2)`,
-        `ALTER TABLE IF EXISTS masterclasses ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP`,
-        `ALTER TABLE IF EXISTS masterclasses ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP`,
-        `ALTER TABLE IF EXISTS masterclass_bookings ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP`,
-        `ALTER TABLE IF EXISTS masterclass_bookings ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP`,
         `ALTER TABLE IF EXISTS payment_logs ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP`,
         `ALTER TABLE IF EXISTS payment_logs ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP`,
         `ALTER TABLE IF EXISTS restaurant_tables ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP`,
@@ -53,8 +49,6 @@ async function ensureSchemaColumns(logger = console) {
         'orders',
         'order_items',
         'table_bookings',
-        'masterclasses',
-        'masterclass_bookings',
         'payment_logs',
         'restaurant_tables',
     ];
@@ -69,7 +63,8 @@ async function ensureSchemaColumns(logger = console) {
 }
 
 async function seedDemo(logger = console) {
-    const { User, MenuItem, RestaurantTable, Masterclass } = models;
+    const { User, MenuItem, RestaurantTable } = models;
+
     const userCount = await User.count();
     if (userCount === 0) {
         const adminPwd = await bcrypt.hash('admin123', 10);
@@ -87,24 +82,24 @@ async function seedDemo(logger = console) {
     if (menuCount === 0) {
         await MenuItem.bulkCreate([
             {
-                name: 'гӀазан-гриль со специями',
-                category: 'Мангал',
+                name: 'Bruschetta with roast beef',
+                category: 'Starters',
                 price: 420,
-                description: 'Маринованное, прожаренное, свежие специи',
+                description: 'Toasted bread, roast beef, greens, sauce.',
                 available: true,
             },
             {
-                name: 'Салат-микс с сыром',
-                category: 'Салаты',
+                name: 'Tom Yum soup',
+                category: 'Soups',
                 price: 360,
-                description: 'Листья, томаты, орехи, соус',
+                description: 'Coconut broth with shrimp, mushrooms, lime.',
                 available: true,
             },
             {
-                name: 'Стейк медиум рибай',
-                category: 'Горячее',
+                name: 'Ribeye steak',
+                category: 'Mains',
                 price: 1450,
-                description: 'Стейк с гарниром, соус на выбор',
+                description: 'Marbled beef, medium doneness.',
                 available: true,
             },
         ]);
@@ -114,32 +109,11 @@ async function seedDemo(logger = console) {
     const tablesCount = await RestaurantTable.count();
     if (tablesCount === 0) {
         await RestaurantTable.bulkCreate([
-            { name: 'A1', capacity: 2, location: 'Зал 1' },
-            { name: 'A2', capacity: 4, location: 'Зал 1' },
-            { name: 'B1', capacity: 6, location: 'Зал 2' },
+            { name: 'A1', capacity: 2, location: 'Hall 1' },
+            { name: 'A2', capacity: 4, location: 'Hall 1' },
+            { name: 'B1', capacity: 6, location: 'Hall 2' },
         ]);
         logger.info('Seed: tables added');
-    }
-
-    const mcCount = await Masterclass.count();
-    if (mcCount === 0) {
-        await Masterclass.bulkCreate([
-            {
-                title: 'Основы барной культуры',
-                description: 'Простые коктейли за 2 часа',
-                starts_at: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
-                capacity: 12,
-                price: 1500,
-            },
-            {
-                title: 'Стейк: от прожарки до подачи',
-                description: 'Техника прожарки и подачи',
-                starts_at: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000),
-                capacity: 10,
-                price: 2000,
-            },
-        ]);
-        logger.info('Seed: masterclasses added');
     }
 }
 

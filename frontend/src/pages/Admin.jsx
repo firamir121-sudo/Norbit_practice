@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../contexts';
+import { statusLabel } from '../utils';
 import { Layout } from '../components/Layout';
 import { EmptyState, ErrorNote, SectionHeader, Skeleton, StatusDot } from '../components/ui.jsx';
 
@@ -134,7 +135,7 @@ export function AdminPage({ setToast }) {
               <div key={t.id} className="card">
                 <strong>{t.name}</strong> · {t.capacity} мест
                 <div>{t.location}</div>
-                <div className="badge">{t.status}</div>
+                <div className="badge">{statusLabel(t.status)}</div>
                 <button className="secondary" onClick={() => setTableStatus(t.id, t.status === 'active' ? 'inactive' : 'active')}>
                   {t.status === 'active' ? 'Скрыть' : 'Активировать'}
                 </button>
@@ -178,7 +179,7 @@ export function AdminPage({ setToast }) {
           <div key={b.id} className="card">
             <div className="flex">
               <strong>Стол: {b.table ? b.table.name : '-'}</strong>
-              <span className="badge"><StatusDot status={b.status} /> {b.status}</span>
+              <span className="badge"><StatusDot status={b.status} /> {statusLabel(b.status)}</span>
               <span className="badge">Гостей: {b.table_size}</span>
             </div>
             <div>{new Date(b.booking_time).toLocaleString()}</div>
@@ -209,8 +210,8 @@ export function AdminPage({ setToast }) {
           <div key={o.id} className="card order-card">
             <div className="flex">
               <strong>#{o.id}</strong>
-              <span className="badge"><StatusDot status={o.status} /> {o.status}</span>
-              <span className="badge">Оплата: {o.payment_status}</span>
+              <span className="badge"><StatusDot status={o.status} /> {statusLabel(o.status)}</span>
+              <span className="badge">Оплата: {statusLabel(o.payment_status)}</span>
               <span>Сумма: {o.total} ₽</span>
             </div>
             <div>Адрес: {o.address}</div>
@@ -224,7 +225,7 @@ export function AdminPage({ setToast }) {
             {(user?.role === 'admin' || user?.role === 'manager') && (
               <div className="flex">
                 {['pending', 'paid', 'preparing', 'delivered', 'canceled'].map((st) => (
-                  <button key={st} className="secondary" onClick={() => setOrderStatus(o.id, st)}>{st}</button>
+                  <button key={st} className="secondary" onClick={() => setOrderStatus(o.id, st)}>{statusLabel(st)}</button>
                 ))}
               </div>
             )}

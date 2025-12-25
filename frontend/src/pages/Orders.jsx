@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../contexts';
+import { statusLabel } from '../utils';
 import { Layout } from '../components/Layout';
 import { EmptyState, ErrorNote, SectionHeader, Skeleton, StatusDot } from '../components/ui.jsx';
 
@@ -59,8 +60,8 @@ export function OrdersPage({ setToast }) {
         <div key={o.id} className="card order-card">
           <div className="flex">
             <strong>#{o.id}</strong>
-            <span className="badge"><StatusDot status={o.status} /> {o.status}</span>
-            <span className="badge">Оплата: {o.payment_status}</span>
+            <span className="badge"><StatusDot status={o.status} /> {statusLabel(o.status)}</span>
+            <span className="badge">Оплата: {statusLabel(o.payment_status)}</span>
             <span>Сумма: {o.total} ₽</span>
           </div>
           <div>Адрес: {o.address}</div>
@@ -74,7 +75,7 @@ export function OrdersPage({ setToast }) {
           {(user?.role === 'admin' || user?.role === 'manager') && (
             <div className="flex">
               {['pending', 'paid', 'preparing', 'delivered', 'canceled'].map((st) => (
-                <button key={st} className="secondary" onClick={() => updateStatus(o.id, st)}>{st}</button>
+                <button key={st} className="secondary" onClick={() => updateStatus(o.id, st)}>{statusLabel(st)}</button>
               ))}
             </div>
           )}

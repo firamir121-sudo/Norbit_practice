@@ -14,3 +14,16 @@ export const validators = {
   phone: (value) => (value || '').replace(/\D/g, '').length === 11,
   required: (value) => (value || '').trim().length > 0,
 };
+
+export const statusLabels = {
+  pending: 'Ожидает оплаты',
+  paid: 'Оплачен',
+  preparing: 'Готовится',
+  delivered: 'Доставлен',
+  canceled: 'Отменён',
+  confirmed: 'Подтверждён',
+  active: 'Активен',
+  inactive: 'Неактивен',
+};
+
+export const statusLabel = (status) => statusLabels[status] || status;

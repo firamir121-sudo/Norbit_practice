@@ -4,7 +4,7 @@ import { api } from '../api';
 import { useAuth } from '../contexts';
 import { Layout } from '../components/Layout';
 import { EmptyState, ErrorNote, SectionHeader, Skeleton, StatusDot } from '../components/ui.jsx';
-import { formatPhone, validators } from '../utils';
+import { formatPhone, statusLabel, validators } from '../utils';
 
 export function BookingsPage({ setToast }) {
   const { token, user } = useAuth();
@@ -131,9 +131,9 @@ export function BookingsPage({ setToast }) {
       <SectionHeader title="Бронирования">
         <select aria-label="Статус" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
           <option value="">Все статусы</option>
-          <option value="pending">pending</option>
-          <option value="confirmed">confirmed</option>
-          <option value="canceled">canceled</option>
+          <option value="pending">{statusLabel('pending')}</option>
+          <option value="confirmed">{statusLabel('confirmed')}</option>
+          <option value="canceled">{statusLabel('canceled')}</option>
         </select>
         <input aria-label="Поиск по телефону" style={{ maxWidth: 200 }} placeholder="Поиск по телефону" value={filterPhone} onChange={(e) => setFilterPhone(e.target.value)} />
         <button className="secondary" onClick={loadBookings}>Обновить</button>
@@ -179,7 +179,7 @@ export function BookingsPage({ setToast }) {
             <div key={b.id} className="card">
               <div className="flex">
                 <strong>Стол: {b.table ? b.table.name : '—'}</strong>
-                <span className="badge"><StatusDot status={b.status} /> {b.status}</span>
+                <span className="badge"><StatusDot status={b.status} /> {statusLabel(b.status)}</span>
                 <span className="badge">Гостей: {b.table_size}</span>
               </div>
               <div>{new Date(b.booking_time).toLocaleString()}</div>

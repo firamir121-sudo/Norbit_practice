@@ -20,7 +20,6 @@ const menuRoutes = require('./routes/menu.routes');
 const ordersRoutes = require('./routes/orders.routes');
 const bookingsRoutes = require('./routes/bookings.routes');
 const tablesRoutes = require('./routes/tables.routes');
-const masterclassesRoutes = require('./routes/masterclasses.routes');
 const usersRoutes = require('./routes/users.routes');
 
 const app = express();
@@ -42,7 +41,6 @@ app.use('/api/menu', menuRoutes);
 app.use('/api/orders', ordersRoutes);
 app.use('/api/bookings', bookingsRoutes);
 app.use('/api/tables', tablesRoutes);
-app.use('/api/masterclasses', masterclassesRoutes);
 app.use('/api/users', usersRoutes);
 
 const distPath = path.join(__dirname, '..', 'frontend', 'dist');

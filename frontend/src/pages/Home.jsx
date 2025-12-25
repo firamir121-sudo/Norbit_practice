@@ -3,28 +3,27 @@ import { Layout } from '../components/Layout';
 
 export function HomePage() {
   const features = [
-    { title: 'Доставка без звонков', desc: 'Оформление, оплата и отслеживание статусов внутри приложения, без лишних уточнений.', badge: 'до 45 минут' },
-    { title: 'Живое бронирование столов', desc: 'Свободные столы и подтверждение онлайн. Предзаказ блюд — сразу в чеке.', badge: 'реальное время' },
-    { title: 'Мастер-классы', desc: 'Записываем гостей на авторские классы и фиксируем количество мест.', badge: 'в пару кликов' },
-    { title: 'Админка для команды', desc: 'Роли, статусы, меню, столы. Прозрачный контроль для менеджера и кухни.', badge: 'role-based' },
+    { title: 'Быстрое меню', desc: 'Посмотрите блюда, добавьте в корзину и оформите заказ без лишних шагов.' },
+    { title: 'Столы онлайн', desc: 'Выберите время и размер компании, забронируйте стол заранее.' },
+    { title: 'Уведомления', desc: 'Следите за статусом заказа и брони в личном кабинете.' },
   ];
 
   const stats = [
-    { label: 'Меню', value: '20+ позиций' },
-    { label: 'Столы', value: '8 зон' },
-    { label: 'Среднее время доставки', value: '42 мин' },
+    { label: 'Меню', value: '20+ блюд' },
+    { label: 'Столы', value: '8 вариантов' },
+    { label: 'Доставка', value: 'в течение часа' },
   ];
 
   return (
     <Layout>
       <div className="hero card hero-with-image">
         <div className="hero-copy">
-          <p className="eyebrow">Новый сезон</p>
-          <h2 className="hero-title">Гастробар без суеты: доставка, столы и мастер-классы</h2>
-          <p className="hero-sub">Собрали всё в одном интерфейсе: меню, брони, онлайн-оплата и управляемая админка. Быстро, прозрачно, без звонков и хаоса.</p>
+          <p className="eyebrow">Гастропаб онлайн</p>
+          <h2 className="hero-title">Закажите блюда или забронируйте стол за пару минут</h2>
+          <p className="hero-sub">Актуальное меню, онлайн-оплата, статусы заказов и бронирований в одном личном кабинете.</p>
           <div className="flex" style={{ gap: 12, marginTop: 8 }}>
             <Link className="pill active" to="/menu">Смотреть меню</Link>
-            <Link className="pill ghost" to="/bookings">Забронировать стол</Link>
+            <Link className="pill ghost" to="/bookings">Бронировать стол</Link>
           </div>
           <div className="stat-strip">
             {stats.map((s) => (
@@ -41,26 +40,10 @@ export function HomePage() {
       <div className="grid feature-grid" style={{ marginTop: 18 }}>
         {features.map((f) => (
           <div key={f.title} className="card feature-card">
-            <div className="badge">{f.badge}</div>
             <h3 style={{ margin: '8px 0 6px' }}>{f.title}</h3>
             <p className="muted" style={{ margin: 0 }}>{f.desc}</p>
           </div>
         ))}
-      </div>
-
-      <div className="card" style={{ marginTop: 18 }}>
-        <div className="section-title">
-          <div className="stack">
-            <div className="eyebrow">честный ux</div>
-            <h2>Что получит гость</h2>
-            <p className="subtitle">Показываем статусы, даём контроль над заказом и бронированием.</p>
-          </div>
-        </div>
-        <ul>
-          <li>Прозрачные статусы заказа и брони — видно, когда кухня приняла, готовит и доставляет.</li>
-          <li>Быстрый предзаказ к столу: блюда сразу уходят в работу, кухня знает нагрузку заранее.</li>
-          <li>Аккуратные формы без лишних полей: только адрес, телефон и комментарий.</li>
-        </ul>
       </div>
     </Layout>
   );
