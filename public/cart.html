@@ -1,0 +1,107 @@
+<!-- public/cart.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина Шляпы Кабана - Доставка Еды</title>
+    <meta name="description" content="Просмотрите содержимое вашей корзины и оформите заказ в Шляпе Кабана.">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Подключение иконок Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+          integrity="sha512-papXnS6CKnAl6fK3kKHPFE9C0x3Hwlx6ZrGfrbQmX+V2t7NZZe2G6GQ4jI2I2D7E6SHEA1VfFh3GmWzP7u6eUw=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="images/logo-shlyapa-kabana.png" alt="Шляпа Кабана" width="150">
+            </a>
+        </div>
+        <nav>
+            <button class="menu-toggle" aria-label="Открыть меню"><i class="fas fa-bars"></i></button>
+            <ul class="menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="cart.html" class="active">Корзина</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="login.html" class="auth-link">Вход</a></li>
+                <li><a href="register.html" class="auth-link">Регистрация</a></li>
+                <li><a href="#" id="logout-btn" class="hidden">Выйти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="cart-container">
+            <h2>Ваша Корзина</h2>
+            <div class="cart-items" id="cart-items">
+                <!-- Список товаров будет динамически добавлен здесь -->
+            </div>
+            <div class="cart-summary">
+                <div class="summary-details">
+                    <p>Общая стоимость: <span id="total-price">0</span> ₽</p>
+                </div>
+                <button id="checkout-btn" class="btn btn-primary"><i class="fas fa-shopping-cart"></i> Оформить заказ</button>
+            </div>
+        </div>
+
+        <!-- Форма для оформления заказа -->
+        <div class="checkout-form-container">
+            <h3>Оформление Заказа</h3>
+            <form id="order-form" class="checkout-form">
+                <div class="form-group">
+                    <label for="address"><i class="fas fa-map-marker-alt"></i> Адрес доставки:</label>
+                    <input type="text" id="address" name="address" placeholder="Введите ваш адрес" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact_number"><i class="fas fa-phone"></i> Контактный номер:</label>
+                    <input type="text" id="contact_number" name="contact_number" placeholder="Введите ваш номер телефона" required>
+                </div>
+                <button type="submit" class="btn btn-success"><i class="fas fa-check-circle"></i> Подтвердить заказ</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section about">
+                <h2>О нас</h2>
+                <p>Шляпа Кабана — ваш надёжный партнёр в доставке вкусной и качественной еды. Мы стремимся обеспечить лучший сервис для наших клиентов.</p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                </div>
+            </div>
+            <div class="footer-section links">
+                <h2>Навигация</h2>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="menu.html">Меню</a></li>
+                    <li><a href="cart.html">Корзина</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h2>Контакты</h2>
+                <p><i class="fas fa-map-marker-alt"></i> ул. Примерная, д. 1, Москва</p>
+                <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@shlyapakabana.ru</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Шляпа Кабана. Все права защищены.
+        </div>
+    </footer>
+
+    <!-- Подключение Toastify -->
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+    <!-- Подключение скриптов -->
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

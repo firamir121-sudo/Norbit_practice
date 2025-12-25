@@ -1,0 +1,86 @@
+<!-- public/contacts.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты Шляпы Кабана - Доставка Еды</title>
+    <meta name="description" content="Свяжитесь с нами для заказа или вопросов о доставке еды в Шляпе Кабана.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="images/logo-shlyapa-kabana.png" alt="Шляпа Кабана">
+            </a>
+        </div>
+        <nav>
+            <button class="menu-toggle" aria-label="Открыть меню">&#9776;</button>
+            <ul class="menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="cart.html">Корзина</a></li>
+                <li><a href="contacts.html" class="active">Контакты</a></li>
+                <li><a href="login.html" class="auth-link">Вход</a></li>
+                <li><a href="register.html" class="auth-link">Регистрация</a></li>
+                <li><a href="#" id="logout-btn" class="hidden">Выйти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="contacts-container">
+            <h2>Контакты Шляпы Кабана</h2>
+            <div class="contact-info">
+                <p><strong>Адрес:</strong> г. Киров, ул. Ломоносова, д. 16 К1</p>
+                <p><strong>Телефон:</strong> +7 (8332) 26-27-27</p>
+                <p><strong>Email:</strong> minecraft95572@mail.ru/p>
+            </div>
+            <form id="contact-form">
+                <label for="name">Имя:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Сообщение:</label>
+                <textarea id="message" name="message" required></textarea>
+
+                <button type="submit" class="btn">Отправить</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section about">
+                <h2>О нас</h2>
+                <p>Шляпа Кабана — ваш надежный партнёр в доставке вкусной и качественной еды. Мы стремимся обеспечить лучший сервис для наших клиентов.</p>
+            </div>
+            <div class="footer-section links">
+                <h2>Навигация</h2>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="menu.html">Меню</a></li>
+                    <li><a href="cart.html">Корзина</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h2>Контакты</h2>
+                <p>Телефон: +7 (8332) 26-27-27</p>
+                <p>Email: minecraft95572@mail.ru</p>
+                <p>Адрес: г. Киров, ул. Ломоносова, д. 16 К1</p>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Шляпа Кабана. Все права защищены.
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/contacts.js"></script>
+</body>
+</html>
